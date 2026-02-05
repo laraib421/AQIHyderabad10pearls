@@ -1,0 +1,34 @@
+
+name: Model Training Pipeline
+
+on:
+  schedule:
+    - cron: '0 0 * * *' # Run every day at midnight
+  workflow_dispatch:
+
+jobs:
+  train-and-register:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout Code
+        uses: actions/checkout@v3
+
+      - name: Set up Python
+        uses: actions/setup-python@v4
+        with:
+          python-version: '3.10'
+
+      - name: Install dependencies
+        run: |
+          pip install -r requirements.txt
+          # If using GPU tensorflow in production, you might need specific packages, but for serverless CPU is fine
+        
+      - name: Running Training Pipeline
+        env:
+          MONGO_URI: ${{ secrets.MONGO_URI }}
+        run: |
+          export PYTHONPATH=$PYTHONPATH:.
+          python src/models/train.py
+
+      - name: Model Evaluation Report 
+        run: echo "Training completed. Metrics and best model updated in MongoDB Registry."

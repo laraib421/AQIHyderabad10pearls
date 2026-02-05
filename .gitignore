@@ -1,0 +1,17 @@
+__pycache__/
+*.py[cod]
+*$py.class
+.ipynb_checkpoints/
+.env
+.venv/
+venv/
+env/
+# Models and logs
+models/best_model.pkl
+models/best_model.h5
+models/model_metrics.json
+best_model.pkl
+error_log.txt
+streamlit_log.txt
+.vscode/
+.idea/

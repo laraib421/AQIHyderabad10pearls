@@ -1,0 +1,16 @@
+pymongo
+pandas
+scikit-learn
+streamlit>=1.31.0
+altair<5
+plotly
+requests
+joblib
+python-dotenv
+matplotlib
+seaborn
+shap
+numpy
+flask
+phonenumbers
+tensorflow
